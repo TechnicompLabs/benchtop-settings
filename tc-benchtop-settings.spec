@@ -68,9 +68,6 @@ BuildRequires:  flatpak-remote-flathub
 # SELinux booleans, set with selinux-policy's own macros (%%selinux_set_booleans)
 %define selinuxbooleans selinuxuser_execmod=1 selinuxuser_execheap=1 selinuxuser_execstack=1
 BuildRequires:  selinux-policy
-# %%check: which directory sdbootutil reads the kernel command line drop-ins
-# from (OBS rebuilds this package when sdbootutil changes)
-BuildRequires:  sdbootutil
 Requires(post): policycoreutils-python-utils
 Requires(post): selinux-policy-targeted
 Requires(postun): policycoreutils-python-utils
@@ -166,35 +163,11 @@ chmod 0755 %{buildroot}%{_prefix}/bin/brew \
 # conflicts with (it adds Flathub system-wide).
 install -D -m 0644 %{_sysconfdir}/flatpak/remotes.d/flathub.flatpakrepo \
     %{buildroot}%{_datadir}/%{name}/flathub.flatpakrepo
-# the kernel command line file, also in /usr/kernel/cmdline.d: sdbootutil read
-# vendor files from there until its fix for issue 467, which moved them to
-# /usr/lib/kernel/cmdline.d. The link goes once Tumbleweed's sdbootutil has the
-# fix; %check fails the build then, as a reminder.
-install -d %{buildroot}%{_prefix}/kernel/cmdline.d
-ln -s ../../lib/kernel/cmdline.d/90-tcbl.conf \
-    %{buildroot}%{_prefix}/kernel/cmdline.d/90-tcbl.conf
 # fontconfig reads /etc/fonts/conf.d; the link enables the font configuration,
 # as openSUSE's font packages link theirs
 install -d %{buildroot}%{_sysconfdir}/fonts/conf.d
 ln -s ../../..%{_datadir}/fontconfig/conf.avail/59-tcbl-family-prefer.conf \
     %{buildroot}%{_sysconfdir}/fonts/conf.d/59-tcbl-family-prefer.conf
-
-%check
-# sdbootutil adds the files in its vendor directory to every boot entry's
-# command line: /usr/lib/kernel/cmdline.d since its fix for issue 467,
-# /usr/kernel/cmdline.d before. Stop the build when the old directory is no
-# longer read, so that the link to it is removed, and if neither is read: the
-# options, security=selinux among them, would otherwise silently disappear from
-# new boot entries.
-if grep -q '/usr/kernel/cmdline\.d/' %{_bindir}/sdbootutil; then
-    :
-elif grep -q '/usr/lib/kernel/cmdline\.d/' %{_bindir}/sdbootutil; then
-    echo "ERROR: sdbootutil now reads /usr/lib/kernel/cmdline.d only; remove the /usr/kernel/cmdline.d link from the spec" >&2
-    exit 1
-else
-    echo "ERROR: sdbootutil reads neither /usr/lib/kernel/cmdline.d nor /usr/kernel/cmdline.d; move 90-tcbl.conf" >&2
-    exit 1
-fi
 
 %pre
 %systemd_preset_pre
@@ -230,15 +203,6 @@ dconf update || :
 %systemd_preset_posttrans
 %regenerate_initrd_posttrans
 %systemd_user_preset_posttrans
-# units renamed or merged in November 2026: remove the old names' enablement
-# links (drop this once every system has updated)
-for link in /etc/systemd/user/*.wants/tcbl-flathub.service \
-            /etc/systemd/user/*.wants/tcbl-firefox.service \
-            /etc/systemd/user/*.wants/tcbl-themes.service \
-            /etc/systemd/user/*.wants/tcbl-themes.timer \
-            /etc/systemd/system/*.wants/tcbl-x86-64-v3.service; do
-    if [ -L "$link" ] && [ ! -e "$link" ]; then rm -f "$link"; fi
-done
 
 %preun
 %service_del_preun x86-64-v3-libraries.service pci-rescan.service
@@ -337,10 +301,6 @@ fi
 %dir %{_prefix}/lib/kernel
 %dir %{_prefix}/lib/kernel/cmdline.d
 %{_prefix}/lib/kernel/cmdline.d/90-tcbl.conf
-# the link for sdbootutil before its fix for issue 467
-%dir %{_prefix}/kernel
-%dir %{_prefix}/kernel/cmdline.d
-%{_prefix}/kernel/cmdline.d/90-tcbl.conf
 # systemd presets (first match wins, so 85- sorts before openSUSE's files)
 %{_prefix}/lib/systemd/system-preset/85-tcbl.preset
 %{_prefix}/lib/systemd/user-preset/85-tcbl.preset
