@@ -42,9 +42,9 @@ Requires:       curl
 Requires:       file
 Requires:       git-core
 Requires:       procps
-# administrators are the members of group wheel: 90-tcbl-i2c-wheel.rules and
-# the permissions drop-in name that group, and the post-install script applies
-# the drop-in
+# administrators are the members of group wheel: 90-tcbl-i2c-wheel.rules,
+# 90-tcbl-journal-wheel.conf and the permissions drop-in name that group, and
+# the post-install script applies the permissions drop-in
 Requires:       group(wheel)
 Requires(post): group(wheel)
 # configure-user-flathub.service adds Flathub with flatpak
@@ -89,7 +89,8 @@ module blacklist, SATA staggered spin-up ignored, amdgpu for Southern Islands
 and Sea Islands GPUs, crash logs kept across reboots (UEFI pstore), ntsync
 loading for Wine and Proton, i2c-dev loading and SMBus access for
 administrators (OpenRGB), network capture without root for administrators
-(Wireshark's dumpcap), realtime-audio and memlock resource limits, the
+(Wireshark's dumpcap), the system journal readable by administrators,
+realtime-audio and memlock resource limits, the
 systemd-resolved DNS backend selection, an enrolled fingerprint for sudo,
 administrator prompts and screen unlock (the password at the first login),
 System76
@@ -277,6 +278,7 @@ fi
 %{_prefix}/lib/tmpfiles.d/90-tcbl-mglru.conf
 %{_prefix}/lib/tmpfiles.d/90-tcbl-coredump.conf
 %{_prefix}/lib/tmpfiles.d/90-tcbl-tmp.conf
+%{_prefix}/lib/tmpfiles.d/90-tcbl-journal-wheel.conf
 # /tmp: at most 20% of RAM
 %dir %{_unitdir}/tmp.mount.d
 %{_unitdir}/tmp.mount.d/90-tcbl-size.conf
