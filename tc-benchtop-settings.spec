@@ -23,6 +23,9 @@ Requires:       systemd
 Requires:       systemd-resolved
 # 90-tcbl-i2c-wheel.rules runs setfacl
 Requires:       acl
+# the zone and policy files in /etc/firewalld and /usr/lib/firewalld, whose
+# directories are firewalld's
+Requires:       firewalld
 # 90-apple-superdrive.rules runs sg_raw
 Requires:       sg3_utils
 # audio-pm-ctl (20-audio-pm.rules) is a bash script
@@ -65,6 +68,8 @@ BuildRequires:  systemd-rpm-macros
 # Flathub's remote file, which the install section copies for
 # configure-user-flathub.service
 BuildRequires:  flatpak-remote-flathub
+# firewalld's own work zone, which the check section compares with TCBL's copy
+BuildRequires:  firewalld
 # SELinux booleans, set with selinux-policy's own macros (%%selinux_set_booleans)
 %define selinuxbooleans selinuxuser_execmod=1 selinuxuser_execheap=1 selinuxuser_execstack=1
 BuildRequires:  selinux-policy
@@ -98,7 +103,8 @@ Scheduler and the Benchtop Focus Priority extension enabled, Noto as the
 default sans-serif and monospace fonts, the TCBL package repository with
 its signing key, the services and reboot handling of automatic transactional
 updates (including x86-64-v3 optimized libraries), NetworkManager,
-systemd-resolved and zram swap enabled, zypper's single rpm transaction and
+systemd-resolved and zram swap enabled, a firewall that accepts nothing on
+public networks and Cockpit only on home and work networks, zypper's single rpm transaction and
 only required packages in updates, the
 SELinux booleans that let users' programs use executable memory (as on Aeon),
 the kernel command line options (an sdbootutil drop-in), graphical-only logins,
@@ -169,6 +175,13 @@ install -D -m 0644 %{_sysconfdir}/flatpak/remotes.d/flathub.flatpakrepo \
 install -d %{buildroot}%{_sysconfdir}/fonts/conf.d
 ln -s ../../..%{_datadir}/fontconfig/conf.avail/59-tcbl-family-prefer.conf \
     %{buildroot}%{_sysconfdir}/fonts/conf.d/59-tcbl-family-prefer.conf
+
+%check
+# etc/firewalld/zones/work.xml is firewalld's own work zone with one line added,
+# the Tailscale interface. When firewalld changes its zone the build stops here,
+# so that the copy is brought up to date.
+grep -v '<interface name="tailscale0"/>' %{buildroot}%{_sysconfdir}/firewalld/zones/work.xml | \
+    diff -u %{_prefix}/lib/firewalld/zones/work.xml -
 
 %pre
 %systemd_preset_pre
@@ -362,6 +375,12 @@ fi
 # chrony: the hardware clock keeps UTC (or what /etc/adjtime says)
 %dir %{_distconfdir}/chrony.d
 %{_distconfdir}/chrony.d/90-tcbl-rtc.conf
+# firewall: nothing open on public networks, the Tailscale interface in work,
+# Cockpit on home and work networks. firewalld writes the user's own changes
+# to a zone into the same file in /etc.
+%config(noreplace) %{_sysconfdir}/firewalld/zones/public.xml
+%config(noreplace) %{_sysconfdir}/firewalld/zones/work.xml
+%{_prefix}/lib/firewalld/policies/tcbl-cockpit.xml
 # NetworkManager
 %dir %{_prefix}/lib/NetworkManager
 %dir %{_prefix}/lib/NetworkManager/conf.d

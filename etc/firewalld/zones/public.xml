@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<zone>
+  <short>Public</short>
+  <description>For use on networks you do not trust. Technicomp Benchtop Linux accepts no incoming connections here and does not answer ping.</description>
+  <icmp-block name="echo-request"/>
+  <forward/>
+</zone>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<policy target="CONTINUE">
+  <short>Cockpit on home and work networks</short>
+  <description>Technicomp Benchtop Linux: the Cockpit web console is reachable from networks marked as home or work, and from no others.</description>
+  <ingress-zone name="home"/>
+  <ingress-zone name="work"/>
+  <egress-zone name="HOST"/>
+  <service name="cockpit"/>
+</policy>
