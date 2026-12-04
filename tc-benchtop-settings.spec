@@ -96,7 +96,7 @@ loading for Wine and Proton, i2c-dev loading and SMBus access for
 administrators (OpenRGB), network capture without root for administrators
 (Wireshark's dumpcap), the system journal readable by administrators,
 realtime-audio and memlock resource limits, the
-systemd-resolved DNS backend selection, an enrolled fingerprint for sudo,
+systemd-resolved DNS backend selection, mDNS left to Avahi, an enrolled fingerprint for sudo,
 administrator prompts and screen unlock (the password at the first login),
 System76
 Scheduler and the Benchtop Focus Priority extension enabled, Noto as the
@@ -369,6 +369,9 @@ fi
 # logind: no text logins on the virtual consoles
 %dir %{_prefix}/lib/systemd/logind.conf.d
 %{_prefix}/lib/systemd/logind.conf.d/90-tcbl-no-text-login.conf
+# systemd-resolved: Avahi is the only mDNS responder
+%dir %{_prefix}/lib/systemd/resolved.conf.d
+%{_prefix}/lib/systemd/resolved.conf.d/90-tcbl-mdns.conf
 # transactional-update: notify instead of rebooting after automatic updates
 %dir %{_distconfdir}/transactional-update.conf.d
 %{_distconfdir}/transactional-update.conf.d/90-tcbl-reboot.conf
