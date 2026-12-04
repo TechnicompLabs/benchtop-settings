@@ -86,7 +86,7 @@ System-level defaults for Technicomp Benchtop Linux (an immutable
 Tumbleweed-based openSUSE derivative, built against openSUSE:Factory):
 VM/network/scheduler sysctls, Magic SysRq keys and lockup detectors off, I/O
 scheduler and USB writeback udev rules, a PCI rescan after Thunderbolt
-connections, THP and MGLRU
+connections, THP (with the THP shrinker) and MGLRU
 tmpfiles policies, core dumps deleted after 3 days, /tmp limited to 20% of
 RAM and cleaned after 3 days, /var/tmp cleaned after 30 days, shutdown timeouts (system
 and user session), boot status messages only for failed or slow steps, watchdog
@@ -288,6 +288,7 @@ fi
 %{_datadir}/dbus-1/system.d/ratbagd-all-users.conf
 # tmpfiles
 %{_prefix}/lib/tmpfiles.d/90-tcbl-thp.conf
+%{_prefix}/lib/tmpfiles.d/90-tcbl-thp-shrinker.conf
 %{_prefix}/lib/tmpfiles.d/90-tcbl-mglru.conf
 %{_prefix}/lib/tmpfiles.d/90-tcbl-coredump.conf
 %{_prefix}/lib/tmpfiles.d/90-tcbl-tmp.conf
