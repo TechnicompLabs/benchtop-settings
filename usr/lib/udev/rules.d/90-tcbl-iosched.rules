@@ -4,8 +4,10 @@
 # kyber for SSD/NVMe (low-overhead multiqueue). USB SSD/NVMe enclosures report
 # removable=0 and keep kyber; removable USB flash is overridden back to BFQ.
 
-# Rotational disks: SATA/SAS/USB HDDs.
-ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"
+# Rotational disks: SATA/SAS/USB HDDs. Limited to sd*, as CachyOS's rule is:
+# device-mapper devices on such a disk (LUKS, LVM) are rotational too and have
+# no scheduler, and the assignment logged an error for them at each boot.
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="sd*", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"
 
 # SD/eMMC storage.
 ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="mmcblk*", ATTR{queue/scheduler}="bfq"
