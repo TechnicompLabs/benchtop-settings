@@ -351,6 +351,7 @@ fi
 %{_datadir}/glib-2.0/schemas/90-tcbl-gnome-software.gschema.override
 %{_datadir}/glib-2.0/schemas/90-tcbl-gnome-shell.gschema.override
 %{_datadir}/glib-2.0/schemas/90-tcbl-gtk-theme.gschema.override
+%{_datadir}/glib-2.0/schemas/90-tcbl-location.gschema.override
 # PipeWire: echo cancellation as an extra microphone
 %dir %{_datadir}/pipewire
 %dir %{_datadir}/pipewire/pipewire.conf.d

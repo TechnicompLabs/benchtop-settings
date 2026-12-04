@@ -1,0 +1,12 @@
+# Technicomp Benchtop Linux: the time zone follows the machine's location.
+# GNOME's automatic time zone works only with location services, and GNOME
+# leaves both off; both are on here. GeoClue finds the location from nearby
+# Wi-Fi networks or the IP address, through a location service on the network.
+# The installer's default zone is UTC, which stays until a location is found.
+# Users who have set either switch keep their choice (Settings: System, Date &
+# Time; Privacy & Security, Location).
+[org.gnome.desktop.datetime]
+automatic-timezone=true
+
+[org.gnome.system.location]
+enabled=true
