@@ -292,6 +292,7 @@ fi
 %{_prefix}/lib/tmpfiles.d/90-tcbl-coredump.conf
 %{_prefix}/lib/tmpfiles.d/90-tcbl-tmp.conf
 %{_prefix}/lib/tmpfiles.d/90-tcbl-journal-wheel.conf
+%{_prefix}/lib/tmpfiles.d/90-tcbl-tuned-log.conf
 # /tmp: at most 20% of RAM
 %dir %{_unitdir}/tmp.mount.d
 %{_unitdir}/tmp.mount.d/90-tcbl-size.conf
