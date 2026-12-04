@@ -13,7 +13,7 @@ The script needs git and reads public repositories only; it exits with status 1 
 
 ### game-devices-udev (MIT)
 
-[fabiscafe/game-devices-udev](https://codeberg.org/fabiscafe/game-devices-udev): all 27 rule files, for game controllers, arcade sticks, flight and racing hardware, and VR headsets. They are installed as `71-<file>`, the names its meson build gives them, and grant access to the user at the seat (`uaccess`) with mode 0660. pop-os/game-devices-udev packages the same rules; its additional `91-joystick-blacklist.rules` is not needed, because openSUSE's `51-these-are-not-joysticks-rm.rules` does the same. steam-devices (in the base pattern) also covers Valve and some other controllers; both grant the same access, so the overlap is harmless.
+[fabiscafe/game-devices-udev](https://codeberg.org/fabiscafe/game-devices-udev): all 28 rule files, for game controllers, arcade sticks, flight and racing hardware, and VR headsets. They are installed as `71-<file>`, the names its meson build gives them, and grant access to the user at the seat (`uaccess`) with mode 0660. pop-os/game-devices-udev packages the same rules; its additional `91-joystick-blacklist.rules` is not needed, because openSUSE's `51-these-are-not-joysticks-rm.rules` does the same. steam-devices (in the base pattern) also covers Valve and some other controllers; both grant the same access, so the overlap is harmless.
 
 ### [Universal Blue](https://universal-blue.org) (Apache-2.0)
 
@@ -56,6 +56,6 @@ CachyOS-Settings - settings that Benchtop already has, or system policy rather t
 - `69-hdparm.rules` - internal hard disks never spin down (`hdparm -B 254 -S 0`), a choice of noise, wear and power rather than hardware support
 - `40-hpet-permissions.rules` - it gives `rtc0` and `hpet` to the audio group, where systemd gives rtc devices to group clock; PipeWire does not use them
 - `85-iw-regulatory.rules`, `usr/lib/iw-set-regdomain` and `cachyos-iw-set-regdomain.{service,path}` - CachyOS's fork of iw-setregdomain. It sets the domain again when the timezone changes, skips zones without a country (UTC) and resolves zone aliases, but calls `/usr/bin/iw`, where openSUSE installs `/usr/sbin/iw`, so the original is copied instead
-- `tmpfiles.d/thp.conf`, `tmpfiles.d/thp-shrinker.conf`, `tmpfiles.d/coredump.conf` and `NetworkManager/conf.d/dns.conf` - Benchtop has the same settings in `90-tcbl-thp.conf`, `90-tcbl-thp-shrinker.conf`, `90-tcbl-coredump.conf` and `90-tcbl-dns.conf`
+- `tmpfiles.d/thp.conf`, `tmpfiles.d/coredump.conf` and `NetworkManager/conf.d/dns.conf` - Benchtop has the same settings in `90-tcbl-thp.conf`, `90-tcbl-coredump.conf` and `90-tcbl-dns.conf`. CachyOS also had `tmpfiles.d/thp-shrinker.conf`, the setting of Benchtop's `90-tcbl-thp-shrinker.conf`, and removed it on December 4, 2026 as obsolete (commit `a0b6dc1`, which gives no reason)
 
 Also compared: game-devices-udev's `meson_options.txt`, which sets the 71 prefix, and iw-setregdomain's spec, for its dependencies (it requires `tzdata`, which openSUSE calls `timezone`).
