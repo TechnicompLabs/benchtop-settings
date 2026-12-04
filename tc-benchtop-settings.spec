@@ -86,7 +86,7 @@ System-level defaults for Technicomp Benchtop Linux (an immutable
 Tumbleweed-based openSUSE derivative, built against openSUSE:Factory):
 VM/network/scheduler sysctls, Magic SysRq keys and lockup detectors off, I/O
 scheduler and USB writeback udev rules, a PCI rescan after Thunderbolt
-connections, THP (with the THP shrinker) and MGLRU
+connections, THP and MGLRU
 tmpfiles policies, core dumps deleted after 3 days, /tmp limited to 20% of
 RAM and cleaned after 3 days, /var/tmp cleaned after 30 days, shutdown timeouts (system
 and user session), boot status messages only for failed or slow steps, watchdog
@@ -177,10 +177,11 @@ ln -s ../../..%{_datadir}/fontconfig/conf.avail/59-tcbl-family-prefer.conf \
     %{buildroot}%{_sysconfdir}/fonts/conf.d/59-tcbl-family-prefer.conf
 
 %check
-# etc/firewalld/zones/work.xml is firewalld's own work zone with one line added,
-# the Tailscale interface. When firewalld changes its zone the build stops here,
-# so that the copy is brought up to date.
-grep -v '<interface name="tailscale0"/>' %{buildroot}%{_sysconfdir}/firewalld/zones/work.xml | \
+# etc/firewalld/zones/work.xml is firewalld's own work zone with two lines
+# added, the Tailscale interface and the mdns service. When firewalld changes
+# its zone the build stops here, so that the copy is brought up to date.
+grep -v -e '<interface name="tailscale0"/>' -e '<service name="mdns"/>' \
+    %{buildroot}%{_sysconfdir}/firewalld/zones/work.xml | \
     diff -u %{_prefix}/lib/firewalld/zones/work.xml -
 
 %pre
@@ -287,7 +288,6 @@ fi
 %{_datadir}/dbus-1/system.d/ratbagd-all-users.conf
 # tmpfiles
 %{_prefix}/lib/tmpfiles.d/90-tcbl-thp.conf
-%{_prefix}/lib/tmpfiles.d/90-tcbl-thp-shrinker.conf
 %{_prefix}/lib/tmpfiles.d/90-tcbl-mglru.conf
 %{_prefix}/lib/tmpfiles.d/90-tcbl-coredump.conf
 %{_prefix}/lib/tmpfiles.d/90-tcbl-tmp.conf

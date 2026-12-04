@@ -4,6 +4,7 @@
   <description>For use in work areas. You mostly trust the other computers on networks to not harm your computer. Only selected incoming connections are accepted.</description>
   <interface name="tailscale0"/>
   <service name="ssh"/>
+  <service name="mdns"/>
   <service name="dhcpv6-client"/>
   <forward/>
 </zone>
