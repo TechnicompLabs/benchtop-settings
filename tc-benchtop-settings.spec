@@ -130,8 +130,8 @@ Summary:        Files that rpm does not install on Technicomp Benchtop Linux
 An rpm macro (%%_netsharedpath) naming files that rpm does not install: the
 desktop launchers of the terminal programs htop, nvtop and atop, both of
 amdgpu_top's launchers, and Racket's DrRacket and Slideshow, which would
-otherwise appear in the GNOME app grid. The image build installs this package before all others, so that the
-macro applies to every package in the image.
+otherwise appear in the GNOME app grid. The installer medium has this package,
+so that the macro applies to every package that Agama installs.
 
 %prep
 # nothing to unpack - the configuration files are a tree in the scm checkout
@@ -426,8 +426,7 @@ fi
 %dir %{_sysconfdir}/zypp
 %dir %{_sysconfdir}/zypp/repos.d
 %config(noreplace) %{_sysconfdir}/zypp/repos.d/repo-tcbl.repo
-# signing key of that repository (the image build imports every key in this
-# directory)
+# signing key of that repository
 %dir %{_prefix}/lib/rpm/gnupg
 %dir %{_prefix}/lib/rpm/gnupg/keys
 %{_prefix}/lib/rpm/gnupg/keys/gpg-pubkey-9f72b2da-68976fe8.asc

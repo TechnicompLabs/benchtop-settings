@@ -14,9 +14,9 @@
 # rpm documents this macro as "a colon separated list of paths where files
 # should *not* be installed". rpm skips these paths on every install and update,
 # records the files as not installed, and leaves them out of verification
-# (rpm -V) and removal. The image build installs this file before all other
-# packages (the bootstrap packages in config.kiwi), so the image never contains
-# them either.
+# (rpm -V) and removal. The installer medium has this file (its package is in
+# the image's TCBL profile), and Agama installs every package with the medium's
+# rpm configuration, so a new system never contains them either.
 #
 # A launcher that upstream renames is no longer matched and reappears; add its
 # new path here. "rpm --eval %_netsharedpath" shows the list in effect.

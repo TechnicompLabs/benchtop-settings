@@ -1,7 +1,7 @@
 # Technicomp Benchtop Linux: adds Flathub to each user's own Flatpak
 # installation at their first login, so that apps from Flathub install per user,
-# without an administrator password. The image does not configure Flathub
-# system-wide (config.kiwi keeps openSUSE's flatpak-remote-flathub out): with
+# without an administrator password. Flathub is not configured system-wide
+# (TCBL's base pattern conflicts with openSUSE's flatpak-remote-flathub): with
 # Flathub in both installations, flatpak asks on every install which one to use.
 # The service runs once for each user; the marker file keeps a user who removes
 # Flathub from getting it back.
